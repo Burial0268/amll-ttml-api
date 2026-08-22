@@ -49,7 +49,7 @@ use crate::core::{
     models::RawIndexEntry,
 };
 
-const DB_BASE: &str = "https://raw.githubusercontent.com/amll-dev/amll-ttml-db/main";
+const DB_BASE: &str = "https://amll-ttml-db.gbclstudio.cn";
 const INCREMENTAL_THRESHOLD: usize = 500;
 const CONCURRENT_WORKERS: usize = 20;
 const UPSERT_BATCH_SIZE: usize = 500;
