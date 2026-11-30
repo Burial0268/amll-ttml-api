@@ -10,17 +10,25 @@ homepage = "https://github.com/amll-dev/amll-ttml-api"
 [dependencies]
 anyhow = "1.0"
 arc-swap = "1.7"
+arrow-array = "60"
+arrow-schema = "60"
 async-lock = "3.4.2"
 axum = "0.8.9"
+chrono = { version = "0.4", default-features = false, features = ["std"] }
 compact_str = { version = "0.10.0", features = ["serde"] }
 dotenvy = "0.15.7"
 ferrous-opencc = { version = "0.4.0", default-features = false, features = [
     "t2s-conversion",
 ] }
+fs4 = { version = "1.1", default-features = false }
 futures = "0.3.33"
 hex = "0.4"
 hmac = "0.13"
 moka = { version = "0.12", features = ["future"] }
+parquet = { version = "60", default-features = false, features = [
+    "arrow",
+    "zstd",
+] }
 reqwest = { version = "0.13", features = ["json", "default-tls"] }
 sha2 = "0.11"
 sea-orm = { version = "2.0.0", features = [
@@ -31,9 +39,11 @@ sea-orm = { version = "2.0.0", features = [
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0.150"
 strsim = "0.11.1"
+subtle = "2.6"
 tempfile = "3.27.0"
 tokio = { version = "1.38", features = ["full"] }
-tower-http = { version = "0.7", features = ["cors", "trace"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.7", features = ["cors", "fs", "trace"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 sentry = { version = "0.49", default-features = false, features = [
@@ -55,7 +65,6 @@ zip = "8.6.0"
 
 [dev-dependencies]
 insta = "1.48.0"
-tower = { version = "0.5", features = ["util"] }
 
 [lints.clippy]
 pedantic = { level = "warn", priority = -1 }
