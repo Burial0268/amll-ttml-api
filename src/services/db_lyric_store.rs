@@ -45,7 +45,10 @@ impl DbLyricStore {
     pub fn new(conn: DatabaseConnection) -> Self {
         let client = Client::builder()
             .user_agent("amll-ttml-api/0.1")
-            .timeout(Duration::from_secs(30))
+            // 不设整个请求的总超时：全量同步要下载约 22 MB 的 zip，慢网络下 30 秒不够。
+            // 改为「连接超时 + 读空闲超时」，数据持续到达就不会触发，卡死时仍会及时失败。
+            .connect_timeout(Duration::from_secs(15))
+            .read_timeout(Duration::from_secs(30))
             .build()
             .unwrap_or_else(|_| Client::new());
 
